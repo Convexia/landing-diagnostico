@@ -19,6 +19,24 @@
   gtag('js', new Date());
   gtag('config', 'AW-18629566442');
 </script>
+<!-- Meta Pixel Code (con consentimiento de cookies) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('consent', cxOk ? 'grant' : 'revoke');
+fbq('init', '1906501943854868');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1906501943854868&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¡Gracias! | Convexia</title>
 <meta name="robots" content="noindex">
@@ -208,7 +226,7 @@ function loadTracking(){
   if (AVISO_URL) document.getElementById('ck-link').href = AVISO_URL; else document.getElementById('ck-aviso').hidden = true;
   if (v === 'si') loadTracking();
   else if (v !== 'no') box.hidden = false;
-  function set(x){ try { localStorage.setItem(KEY, x); } catch(e){} box.hidden = true; if (x === 'si') { if (window.gtag) gtag('consent', 'update', {ad_storage:'granted', ad_user_data:'granted', ad_personalization:'granted', analytics_storage:'granted'}); loadTracking(); } }
+  function set(x){ try { localStorage.setItem(KEY, x); } catch(e){} box.hidden = true; if (x === 'si') { if (window.gtag) gtag('consent', 'update', {ad_storage:'granted', ad_user_data:'granted', ad_personalization:'granted', analytics_storage:'granted'}); if (window.fbq) fbq('consent', 'grant'); loadTracking(); } }
   document.getElementById('ck-yes').addEventListener('click', function(){ set('si'); });
   document.getElementById('ck-no').addEventListener('click', function(){ set('no'); });
 })();
