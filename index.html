@@ -2,6 +2,23 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) + modo de consentimiento -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  var cxOk = false; try { cxOk = localStorage.getItem('cx_cookies') === 'si'; } catch(e){}
+  gtag('consent', 'default', {
+    ad_storage: cxOk ? 'granted' : 'denied',
+    ad_user_data: cxOk ? 'granted' : 'denied',
+    ad_personalization: cxOk ? 'granted' : 'denied',
+    analytics_storage: cxOk ? 'granted' : 'denied'
+  });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18629566442"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'AW-18629566442');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Convexia | Convierte tu marketing en ventas</title>
 <meta name="description" content="Si tu marketing no genera ventas, es momento de cambiar el sistema. Agenda un diagnóstico de 30 minutos sin costo y recibe tu Plan de Crecimiento Digital.">
@@ -363,9 +380,18 @@ var WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/AXQoyRn9mE67J6L4GF
     function finish(){
       head.hidden = true; bar.hidden = true; s2.hidden = true; fine.hidden = true; done.hidden = false;
       if (window.fbq) fbq('track', 'Lead');
-      if (window.gtag) gtag('event', 'generate_lead');
       if (window.dataLayer) dataLayer.push({event: 'lead_diagnostico'});
-      setTimeout(function(){ location.href = '/gracias/' + location.search; }, 400);
+      var gone = false;
+      function goThanks(){ if (gone) return; gone = true; location.href = '/gracias/' + location.search; }
+      if (window.gtag) {
+        gtag('event', 'conversion', {
+          'send_to': 'AW-18629566442/jDQ-CMDZjMsdEOq_orNF',
+          'value': 1.0,
+          'currency': 'MXN',
+          'event_callback': goThanks
+        });
+      }
+      setTimeout(goThanks, 1500);
     }
     if (!WEBHOOK_URL) { console.log('Lead (modo prueba):', data); finish(); return; }
     submitBtn.disabled = true; submitBtn.textContent = 'Enviando…';
@@ -398,7 +424,7 @@ function loadTracking(){
   document.querySelectorAll('.aviso-link').forEach(function(a){ if (AVISO_URL) a.href = AVISO_URL; });
   if (v === 'si') loadTracking();
   else if (v !== 'no') box.hidden = false;
-  function set(x){ try { localStorage.setItem(KEY, x); } catch(e){} box.hidden = true; if (x === 'si') loadTracking(); }
+  function set(x){ try { localStorage.setItem(KEY, x); } catch(e){} box.hidden = true; if (x === 'si') { if (window.gtag) gtag('consent', 'update', {ad_storage:'granted', ad_user_data:'granted', ad_personalization:'granted', analytics_storage:'granted'}); loadTracking(); } }
   document.getElementById('ck-yes').addEventListener('click', function(){ set('si'); });
   document.getElementById('ck-no').addEventListener('click', function(){ set('no'); });
 })();
